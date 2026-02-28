@@ -1,5 +1,33 @@
 {
-  "parser": "babel-eslint",
+  "parser": "@typescript-eslint/parser",
+  "parserOptions": {
+    "project": "./tsconfig.json"
+  },
+  "settings": {
+    "import/resolver": {
+      "node": {
+        "extensions": [".js", ".jsx", ".ts", ".tsx"],
+        "moduleDirectory": ["node_modules", "src/"]
+      }
+    }
+  },
+  "extends": [
+    "plugin:testing-library/react", 
+    "plugin:promise/recommended",
+    "plugin:jsx-a11y/recommended",
+    "plugin:@typescript-eslint/recommended",
+    "plugin:import/recommended",
+    "plugin:react/recommended",
+    "plugin:react-hooks/recommended",
+    "prettier",
+  ],
+  "plugins": [
+    "testing-library",
+    "prettier",
+    "promise",
+    "jsx-a11y",
+    "@typescript-eslint"
+  ],
   "env": {
     "es6": true,
     "node": true,
@@ -13,11 +41,10 @@
     "no-use-before-define": "off",
     "linebreak-style": "off",
     "camelcase": "off",
-    "no-param-reassign": "off",
     "no-tabs": "off",
     "arrow-parens": "off",
     "no-confusing-arrow": "off",
-    "indent": ["off"],
+    "indent": ["error", 2],
     "class-methods-use-this": "off",
     "no-restricted-globals": ["error", "event", "fdescribe"],
     "no-alert": "off",
@@ -26,7 +53,50 @@
     "one-var": "off",
     "one-var-declaration-per-line": "off",
     "no-underscore-dangle": "off",
-    "no-continue": "off"
+    "no-continue": "off",
+    "@typescript-eslint/no-explicit-any": "warn",
+    "quotes": ["error", "single", { "avoidEscape": true }],
+    "no-multi-spaces": "error",
+    "import/no-unresolved": "error",
+    "react/no-multi-comp": "off",
+    "react/jsx-pascal-case": "error",
+    "react/jsx-closing-bracket-location": "error",
+    "react/jsx-closing-tag-location": "error",
+    "react/jsx-tag-spacing": "error",
+    "react/jsx-boolean-value": "error",
+    "react/no-array-index-key": "error",
+    "react/jsx-wrap-multilines": "error",
+    "react/function-component-definition": [
+      2,
+      {
+        "namedComponents": "arrow-function"
+      }
+    ],
+    "jsx-quotes": ["error", "prefer-double"],
+    "jsx-a11y/alt-text": "error",
+    "jsx-a11y/img-redundant-alt": "error",
+    "jsx-a11y/aria-role": "error",
+    "react/jsx-props-no-spreading": "off",
+    "react/react-in-jsx-scope": "off",
+	  "react/prop-types": "off",
+    "prettier/prettier": [
+      "error",
+      {
+        "singleQuote": true
+      }
+    ],
+    "no-restricted-exports": [
+      "off",
+      {
+        "restrictedNamedExports": ["default"]
+      }
+    ],
+    "no-param-reassign": [
+      "error",
+      {
+        "ignorePropertyModificationsFor": ["state"]
+      }
+    ],
+    "no-restricted-syntax": "off"
   }
-  // "extends":  ["airbnb/base"]
 }
